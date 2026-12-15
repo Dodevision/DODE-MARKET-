@@ -4,35 +4,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DODE MARKET - Le commerce africain</title>
+<title>DODE MARKET - Boutique africaine</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
-header{background:#101820;color:white;padding:20px;text-align:center}
-.logo{font-size:28px;font-weight:bold;color:#f5c542}
-header p{margin:8px 0 0;font-size:13px}
-nav{background:#fff;padding:15px;text-align:center}
-nav a{color:#222;text-decoration:none;margin:0 10px;font-weight:bold;font-size:14px}
-.hero{background:#101820;color:white;text-align:center;padding:55px 20px}
-.hero h1{font-size:32px;color:#f5c542}
-.hero p{line-height:1.6}
-.btn{display:inline-block;background:#f5c542;color:#101820;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:12px}
-section{padding:25px 16px}
-h2{text-align:center}
-.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.item{background:white;padding:22px 10px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #ddd}
-.item span{font-size:30px}
-.product{background:white;border-radius:10px;padding:18px;text-align:center}
-.product p{font-size:13px;color:#666}
-.price{color:#16834b;font-weight:bold}
-footer{background:#101820;color:white;text-align:center;padding:25px;margin-top:30px}
+body{margin:0;background:#f5f5f5;color:#222;font-family:Arial,sans-serif}
+header{background:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#f47721}
+.cart{background:#f47721;color:white;border:0;padding:10px 14px;border-radius:6px}
+.search{padding:15px;background:#fff}
+.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:7px;font-size:15px}
+nav{background:#222;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 8px;font-size:13px}
+.hero{background:#f47721;color:white;text-align:center;padding:35px 15px}
+.hero h1{font-size:28px}
+.hero p{line-height:1.5}
+.btn{display:inline-block;background:#222;color:white;padding:12px 20px;border-radius:6px;text-decoration:none}
+section{padding:20px 14px}
+h2{font-size:21px}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.category,.product{background:white;border-radius:9px;padding:15px;text-align:center}
+.category span{font-size:32px}
+.product .photo{font-size:55px;padding:15px}
+.product h3{font-size:15px}
+.price{color:#f47721;font-weight:bold}
+.product button{background:#f47721;color:white;border:0;padding:10px;border-radius:5px;width:100%}
+footer{background:#222;color:white;text-align:center;padding:25px}
+@media(min-width:700px){.categories,.products{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">DODE MARKET</div>
-<p>Le commerce africain, sans frontières.</p>
+<button class="cart" onclick="alert('Votre panier contient '+panier+' article(s).')">🛒 Panier (<span id="count">0</span>)</button>
 </header>
+<div class="search">
+<input type="search" id="search" placeholder="Rechercher un produit..." oninput="rechercher()">
+</div>
 <nav>
 <a href="#accueil">Accueil</a>
 <a href="#categories">Catégories</a>
@@ -40,39 +47,66 @@ footer{background:#101820;color:white;text-align:center;padding:25px;margin-top:
 </nav>
 <div class="hero" id="accueil">
 <h1>Bienvenue sur DODE MARKET</h1>
-<p>Découvrez des produits et des boutiques de Côte d'Ivoire et bientôt de toute l'Afrique francophone.</p>
-<a class="btn" href="#categories">Découvrir la boutique</a>
+<p>La marketplace africaine. Achetez et découvrez des produits près de chez vous.</p>
+<a class="btn" href="#produits">Découvrir nos produits</a>
 </div>
 <section id="categories">
 <h2>Nos catégories</h2>
 <div class="categories">
-<div class="item"><span>👕</span><p>Vêtements</p></div>
-<div class="item"><span>👟</span><p>Chaussures</p></div>
-<div class="item"><span>📱</span><p>Téléphones</p></div>
-<div class="item"><span>💄</span><p>Beauté</p></div>
-<div class="item"><span>⌚</span><p>Accessoires</p></div>
-<div class="item"><span>🏠</span><p>Maison</p></div>
+<div class="category"><span>👕</span><p>Vêtements</p></div>
+<div class="category"><span>👟</span><p>Chaussures</p></div>
+<div class="category"><span>📱</span><p>Téléphones</p></div>
+<div class="category"><span>💄</span><p>Beauté</p></div>
+<div class="category"><span>⌚</span><p>Accessoires</p></div>
+<div class="category"><span>🏠</span><p>Maison</p></div>
 </div>
 </section>
 <section id="produits">
-<h2>Nos produits</h2>
-<div class="products">
+<h2>Produits populaires</h2>
+<div class="products" id="liste">
 <div class="product">
-<span style="font-size:40px">👕</span>
-<h3>Mode</h3>
-<p>Découvrez nos articles de mode.</p>
+<div class="photo">👕</div>
+<h3>T-shirt tendance</h3>
+<p class="price">5 000 FCFA</p>
+<button onclick="ajouter()">Ajouter au panier</button>
 </div>
 <div class="product">
-<span style="font-size:40px">📱</span>
-<h3>Technologie</h3>
-<p>Découvrez nos accessoires électroniques.</p>
+<div class="photo">👟</div>
+<h3>Chaussures sport</h3>
+<p class="price">15 000 FCFA</p>
+<button onclick="ajouter()">Ajouter au panier</button>
+</div>
+<div class="product">
+<div class="photo">📱</div>
+<h3>Téléphone</h3>
+<p class="price">75 000 FCFA</p>
+<button onclick="ajouter()">Ajouter au panier</button>
+</div>
+<div class="product">
+<div class="photo">⌚</div>
+<h3>Montre élégante</h3>
+<p class="price">8 000 FCFA</p>
+<button onclick="ajouter()">Ajouter au panier</button>
 </div>
 </div>
 </section>
 <footer>
 <h3>DODE MARKET</h3>
 <p>Le commerce africain, sans frontières.</p>
-<p>© 2026 DODE MARKET. Tous droits réservés.</p>
+<p>© 2026 DODE MARKET</p>
 </footer>
+<script>
+let panier=0;
+function ajouter(){
+panier++;
+document.getElementById('count').textContent=panier;
+}
+function rechercher(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
 </body>
 </html>
