@@ -4,177 +4,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DODE MARKET - Le commerce africain, sans frontières</title>
+<title>DODE MARKET - Marketplace Afrique</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
-header{background:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px #ddd}
-.logo{font-size:25px;font-weight:900;color:#f07800}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#222}
+header{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #ddd}
+.logo{font-size:25px;font-weight:bold;color:#f47721}
 .logo span{color:#222}
-.cart{background:#f07800;color:white;padding:11px 16px;border-radius:8px;font-weight:bold}
-.hero{background:#202020;color:white;text-align:center;padding:55px 18px}
-.hero h1{font-size:34px;margin-bottom:14px}
-.hero h1 span{color:#ff8500}
-.hero p{font-size:16px;line-height:1.6;margin-bottom:22px}
-.search{width:100%;max-width:520px;padding:15px;border:0;border-radius:8px;font-size:16px}
-.section{padding:30px 5%}
-.section h2{margin-bottom:20px;font-size:23px}
-.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px}
-.categories button{border:0;background:#fff;padding:12px 17px;border-radius:20px;white-space:nowrap;font-weight:bold;cursor:pointer}
-.categories button.active,.categories button:hover{background:#f07800;color:white}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.product{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #ddd}
-.product .picture{height:135px;background:#fff4e8;display:flex;align-items:center;justify-content:center;font-size:65px}
-.product-info{padding:13px}
-.product h3{font-size:15px;margin-bottom:8px}
-.price{color:#ed7600;font-weight:bold;font-size:17px;margin-bottom:12px}
-.product button{width:100%;border:0;background:#222;color:white;padding:11px;border-radius:6px;font-weight:bold;cursor:pointer}
-.product button:hover{background:#f07800}
-.seller{background:#fff;padding:30px 20px;text-align:center;margin:15px 5%;border-radius:12px}
-.seller h2{margin-bottom:12px}
-.seller p{line-height:1.6;margin-bottom:16px}
-.seller a{display:inline-block;background:#f07800;color:white;padding:13px 20px;border-radius:7px;text-decoration:none;font-weight:bold}
-footer{background:#202020;color:white;text-align:center;padding:25px 15px;line-height:1.8}
-footer span{color:#ff8500}
-@media(min-width:700px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.product .picture{height:175px}.hero h1{font-size:45px}}
+button{border:0;border-radius:7px;padding:12px 18px;cursor:pointer;font-weight:bold}
+.sell{background:#f47721;color:white}
+.hero{text-align:center;padding:35px 15px;background:#20242b;color:white}
+.hero h1{font-size:28px}
+.hero p{color:#ddd}
+.search{display:flex;max-width:550px;margin:20px auto}
+.search input{flex:1;min-width:0;padding:14px;border:0;border-radius:7px 0 0 7px}
+.search button{background:#f47721;color:white;border-radius:0 7px 7px 0}
+main{padding:25px 5%}
+h2{font-size:21px}
+.categories{display:flex;gap:12px;overflow-x:auto;padding:10px 0}
+.category{background:white;padding:15px;border-radius:10px;min-width:110px;text-align:center}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.product{background:white;border-radius:10px;overflow:hidden}
+.product img{width:100%;height:130px;object-fit:cover;background:#eee}
+.product div{padding:12px}
+.price{color:#f47721;font-weight:bold;font-size:18px}
+.buy{background:#f47721;color:white;width:100%;margin-top:8px}
+footer{text-align:center;padding:25px;background:#20242b;color:white;margin-top:30px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">DODE <span>MARKET</span></div>
-  <div class="cart">🛒 Panier : <span id="count">0</span></div>
+<div class="logo">DODE <span>MARKET</span></div>
+<button class="sell" onclick="alert('Bienvenue dans DODE MARKET !')">Vendre un produit</button>
 </header>
-
 <section class="hero">
-  <h1>Bienvenue sur <span>DODE MARKET</span></h1>
-  <p>Le commerce africain, sans frontières.<br>
-  Découvrez des produits et faites vos achats simplement.</p>
-  <input class="search" id="search" type="search" placeholder="Rechercher un produit...">
+<h1>Bienvenue sur DODE MARKET</h1>
+<p>Achetez et vendez facilement partout en Afrique.</p>
+<div class="search">
+<input id="search" placeholder="Rechercher un produit...">
+<button onclick="searchProducts()">Chercher</button>
+</div>
 </section>
-
-<section class="section">
-  <h2>Nos catégories</h2>
-  <div class="categories">
-    <button class="active" onclick="filter('Tous',this)">Tout</button>
-    <button onclick="filter('Mode',this)">👕 Mode</button>
-    <button onclick="filter('Téléphones',this)">📱 Téléphones</button>
-    <button onclick="filter('Maison',this)">🏠 Maison</button>
-    <button onclick="filter('Beauté',this)">💄 Beauté</button>
-  </div>
-</section>
-
-<section class="section">
-  <h2>Nos produits</h2>
-  <div class="products" id="products">
-
-    <div class="product" data-category="Téléphones">
-      <div class="picture">📱</div>
-      <div class="product-info">
-        <h3>Smartphone</h3>
-        <p class="price">65 000 FCFA</p>
-        <button onclick="add('Smartphone',65000)">Ajouter au panier</button>
-      </div>
-    </div>
-
-    <div class="product" data-category="Mode">
-      <div class="picture">👟</div>
-      <div class="product-info">
-        <h3>Chaussures tendance</h3>
-        <p class="price">15 000 FCFA</p>
-        <button onclick="add('Chaussures tendance',15000)">Ajouter au panier</button>
-      </div>
-    </div>
-
-    <div class="product" data-category="Beauté">
-      <div class="picture">🧴</div>
-      <div class="product-info">
-        <h3>Produits de beauté</h3>
-        <p class="price">8 000 FCFA</p>
-        <button onclick="add('Produits de beauté',8000)">Ajouter au panier</button>
-      </div>
-    </div>
-
-    <div class="product" data-category="Maison">
-      <div class="picture">🪑</div>
-      <div class="product-info">
-        <h3>Meubles maison</h3>
-        <p class="price">35 000 FCFA</p>
-        <button onclick="add('Meubles maison',35000)">Ajouter au panier</button>
-      </div>
-    </div>
-
-  </div>
-  <p id="empty" style="display:none;margin-top:20px">Aucun produit trouvé.</p>
-</section>
-
-<section class="seller">
-  <h2>Vous êtes vendeur ?</h2>
-  <p>Rejoignez DODE MARKET et présentez vos produits à des clients partout en Afrique francophone.</p>
-  <a href="mailto:contact@dodemarket.com">Devenir vendeur</a>
-</section>
-
-<footer>
-  <h2><span>DODE MARKET</span></h2>
-  <p>Le commerce africain, sans frontières.</p>
-  <p>Notre ambition : connecter les marchés africains.</p>
-  <p>© 2026 DODE MARKET - Tous droits réservés.</p>
-</footer>
-
+<main>
+<h2>Nos catégories</h2>
+<div class="categories">
+<div class="category">👕 Mode</div>
+<div class="category">📱 Téléphones</div>
+<div class="category">💻 Informatique</div>
+<div class="category">🏠 Maison</div>
+<div class="category">🚗 Véhicules</div>
+<div class="category">💄 Beauté</div>
+</div>
+<h2>Produits populaires</h2>
+<div class="products" id="products">
+<div class="product"><img src="https://placehold.co/300x200?text=Telephone" alt="Téléphone"><div><h3>Téléphone</h3><p class="price">75 000 FCFA</p><button class="buy" onclick="buy('Téléphone')">Acheter</button></div></div>
+<div class="product"><img src="https://placehold.co/300x200?text=Chaussures" alt="Chaussures"><div><h3>Chaussures</h3><p class="price">15 000 FCFA</p><button class="buy" onclick="buy('Chaussures')">Acheter</button></div></div>
+<div class="product"><img src="https://placehold.co/300x200?text=Sac" alt="Sac"><div><h3>Sac</h3><p class="price">12 000 FCFA</p><button class="buy" onclick="buy('Sac')">Acheter</button></div></div>
+<div class="product"><img src="https://placehold.co/300x200?text=Ordinateur" alt="Ordinateur"><div><h3>Ordinateur</h3><p class="price">180 000 FCFA</p><button class="buy" onclick="buy('Ordinateur')">Acheter</button></div></div>
+</div>
+</main>
+<footer>© 2026 DODE MARKET - Le marché de l'Afrique.</footer>
 <script>
-let total = 0;
-let currentCategory = 'Tous';
-
-function add(name,price){
-  total++;
-  document.getElementById('count').textContent = total;
-  alert(name + ' ajouté au panier !');
-}
-
-function filter(category,button){
-  currentCategory = category;
-  document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
-  searchProducts();
-}
-
 function searchProducts(){
-  const query = document.getElementById('search').value.toLowerCase();
-  let visible = 0;
-  document.querySelectorAll('.product').forEach(p=>{
-    const matchesCategory = currentCategory === 'Tous' || p.dataset.category === currentCategory;
-    const matchesSearch = p.innerText.toLowerCase().includes(query);
-    p.style.display = matchesCategory && matchesSearch ? '' : 'none';
-    if(matchesCategory && matchesSearch) visible++;
-  });
-  document.getElementById('empty').style.display = visible ? 'none' : 'block';
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';
+});
 }
-
-document.getElementById('search').addEventListener('input',searchProducts);
-</script>
-<h2>Devenir vendeur sur DODE MARKET</h2>
-  <p>Créez votre boutique et vendez partout en Afrique francophone.</p>
-
-  <form id="sellerForm" style="background:white;padding:20px;border-radius:12px;max-width:500px;margin-top:20px">
-    <input name="nom" placeholder="Nom et prénom" required style="width:100%;padding:13px;margin-bottom:12px">
-    <input name="telephone" type="tel" placeholder="Numéro WhatsApp" required style="width:100%;padding:13px;margin-bottom:12px">
-    <input name="boutique" placeholder="Nom de votre boutique" required style="width:100%;padding:13px;margin-bottom:12px">
-    <input name="pays" placeholder="Pays" required style="width:100%;padding:13px;margin-bottom:12px">
-    <input name="ville" placeholder="Ville" required style="width:100%;padding:13px;margin-bottom:12px">
-    <input name="motdepasse" type="password" placeholder="Mot de passe" required minlength="8" style="width:100%;padding:13px;margin-bottom:12px">
-    <button type="submit" style="width:100%;padding:14px;background:#f07800;color:white;border:0;border-radius:8px;font-weight:bold">Créer mon compte vendeur</button>
-    <p id="sellerMessage" style="margin-top:12px"></p>
-  </form>
-</section>
-
-<script>
-document.getElementById('sellerForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  document.getElementById('sellerMessage').textContent =
-  "Formulaire reçu sur cette page. L'inscription définitive sera activée après connexion à notre système sécurisé.";
-});<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+function buy(name){
+alert('Vous avez choisi : '+name+'. Contact vendeur bientôt disponible.');
+}
 </script>
 </body>
 </html>
-
