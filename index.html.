@@ -152,6 +152,28 @@ function searchProducts(){
 
 document.getElementById('search').addEventListener('input',searchProducts);
 </script>
+<h2>Devenir vendeur sur DODE MARKET</h2>
+  <p>Créez votre boutique et vendez partout en Afrique francophone.</p>
 
+  <form id="sellerForm" style="background:white;padding:20px;border-radius:12px;max-width:500px;margin-top:20px">
+    <input name="nom" placeholder="Nom et prénom" required style="width:100%;padding:13px;margin-bottom:12px">
+    <input name="telephone" type="tel" placeholder="Numéro WhatsApp" required style="width:100%;padding:13px;margin-bottom:12px">
+    <input name="boutique" placeholder="Nom de votre boutique" required style="width:100%;padding:13px;margin-bottom:12px">
+    <input name="pays" placeholder="Pays" required style="width:100%;padding:13px;margin-bottom:12px">
+    <input name="ville" placeholder="Ville" required style="width:100%;padding:13px;margin-bottom:12px">
+    <input name="motdepasse" type="password" placeholder="Mot de passe" required minlength="8" style="width:100%;padding:13px;margin-bottom:12px">
+    <button type="submit" style="width:100%;padding:14px;background:#f07800;color:white;border:0;border-radius:8px;font-weight:bold">Créer mon compte vendeur</button>
+    <p id="sellerMessage" style="margin-top:12px"></p>
+  </form>
+</section>
+
+<script>
+document.getElementById('sellerForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('sellerMessage').textContent =
+  "Formulaire reçu sur cette page. L'inscription définitive sera activée après connexion à notre système sécurisé.";
+});
+</script>
 </body>
 </html>
+
